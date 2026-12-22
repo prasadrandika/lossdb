@@ -55,7 +55,7 @@ python build.py                 # rebuild the list and the page
 
 ## What is missing
 
-The list has 28 bugs in 7 packages, so "No known data bugs found" does not mean that your packages have none. New releases are not included until they are tested.
+The list has 39 bugs in 14 packages, so "No known data bugs found" does not mean that your packages have none. New releases are not included until they are tested.
 
 To add a bug, send its script and the entry in `build.py`.
 

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lossdb"
-version = "0.1.0"
+version = "0.2.0"
 description = "Find known bugs in your Python packages that silently lose or change data"
 readme = "README.md"
 requires-python = ">=3.11"

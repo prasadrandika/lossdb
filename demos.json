@@ -90,21 +90,18 @@
   ]
  },
  {
-  "id": "LOSS-0021",
-  "tab": "Calendar",
-  "version": "6.3.1",
-  "say": "You save a calendar event with two categories and open it again.",
+  "id": "LOSS-0036",
+  "tab": "Open a file",
+  "version": "4.9.0",
+  "say": "You open a file with three orders. You do not change anything.",
   "columns": null,
-  "code": "event.add(\"categories\",\n  [\"Lunch, Ana\", \"Work\"])\nEvent.from_ical(event.to_ical())",
+  "code": "db = TinyDB(\"orders.json\")\ndb.table(\"orders\", persist_empty=True)",
   "expected": [
-   "category: Lunch, Ana",
-   "category: Work"
+   "Mugs   12",
+   "Lamps   3",
+   "Chairs   4"
   ],
-  "actual": [
-   "category: Lunch",
-   "category:  Ana",
-   "category: Work"
-  ]
+  "actual": []
  },
  {
   "id": "LOSS-0026",

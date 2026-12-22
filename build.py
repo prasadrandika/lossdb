@@ -6,6 +6,7 @@ HERE = Path(__file__).parent
 SU = "https://github.com/simonw/sqlite-utils/"; TK = "https://github.com/python-poetry/tomlkit/"
 SUC = "https://sqlite-utils.datasette.io/en/stable/changelog.html"
 DE = "https://github.com/theskumar/python-dotenv/"; IC = "https://github.com/collective/icalendar/"
+JP = "https://github.com/jsonpickle/jsonpickle/"
 # id: (effect, when it happens, what to do, source)
 UP = "Upgrade."
 NOTES = {
@@ -37,6 +38,17 @@ NOTES = {
  26: ("lost", "You export a dataset with 0, 0.0 or False in it to the Jira format.", "Turn the values into text before you export.", "https://github.com/jazzband/tablib/pull/643"),
  27: ("changed", "You export a dataset to the Jira format and a value contains a pipe (|).", "Replace | with \\| before you export.", "https://github.com/jazzband/tablib/issues/729"),
  28: ("changed", "You convert an HTML table and a cell contains a pipe (|).", "Pass escape_misc=True.", "https://github.com/matthewwithanm/python-markdownify/pull/319"),
+ 29: ("lost", "You encode an object that contains a bytearray.", "Convert it to bytes first.", JP+"pull/606"),
+ 30: ("changed", "You encode a compiled pattern that uses flags such as re.IGNORECASE.", "Store the pattern text and the flags yourself.", JP+"pull/607"),
+ 31: ("lost", "You encode with keys=True and a dict has a key such as py/object or py/id.", "Rename the key before you encode.", JP+"pull/611"),
+ 32: ("lost", "You encode a timedelta with unpicklable=False.", "Convert it to seconds first.", JP+"issues/444"),
+ 33: ("changed", "You read more than 4096 bytes from a file with cbor2.load().", "Upgrade, or read the file yourself and use cbor2.loads().", "https://github.com/agronholm/cbor2/issues/304"),
+ 34: ("changed", "You encode text with non-English letters and set string_referencing=True.", UP, "https://github.com/agronholm/cbor2/pull/314"),
+ 35: ("changed", "You call Timestamp.from_datetime() with a date before 1970 that has a fraction of a second.", UP, "https://github.com/msgpack/msgpack-python/pull/662"),
+ 36: ("lost", "You open a table that already has data with persist_empty=True.", "Do not use persist_empty=True on a table that has data.", "https://github.com/msiemens/tinydb/issues/636"),
+ 37: ("lost", "You open and save a contact whose name has more than 5 parts, or whose address has more than 7.", "Keep the original file.", "https://github.com/py-vobject/vobject/blob/master/CHANGELOG.md"),
+ 38: ("lost", "You load a row with a left outer join, the joined row does not exist, and you save the row.", UP, "https://github.com/coleifer/peewee/blob/master/CHANGELOG.md"),
+ 39: ("changed", "You load a time such as 1.5 seconds with fields.TimeDelta().", "Upgrade, or send whole milliseconds with precision=\"milliseconds\".", "https://github.com/marshmallow-code/marshmallow/pull/2654"),
 }
 
 def ranges(affected, order):
