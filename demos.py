@@ -23,11 +23,12 @@ def rows():
 """
 # bug, version, tab, code shown on the page, setup, call, expression for expected, expression for actual
 DEMOS = [
- ("LOSS-0002", "4.2.1", "Database rows",
-  'table.upsert_all([\n  {"id": 1, "email": "new@x.com"},\n  {"id": 2, "phone": "555-0199"},\n], pk="id")',
-  'import sqlite_utils\ndb = sqlite_utils.Database(memory=True)\ndb["t"].insert_all([{"id": 1, "email": "old@x.com", "phone": "555-0101"}, {"id": 2, "email": "bo@x.com", "phone": "555-0102"}], pk="id")' + ROWS,
-  'db["t"].upsert_all([{"id": 1, "email": "new@x.com"}, {"id": 2, "phone": "555-0199"}], pk="id")',
-  '["row 1   email = \'new@x.com\'", "row 1   phone = \'555-0101\'", "row 2   email = \'bo@x.com\'", "row 2   phone = \'555-0199\'"]', "rows()"),
+ ("LOSS-0002", "4.2.1", "Customer list",
+  'customers.upsert_all([\n  {"id": 1, "town": "Colombo"},\n  {"id": 2, "phone": "077-555-0999"},\n], pk="id")',
+  'import sqlite_utils\ndb = sqlite_utils.Database(memory=True)\nt = db["customers"]\nt.insert_all([{"id": 1, "name": "Nimal", "phone": "071-555-0101", "town": "Kandy"}, {"id": 2, "name": "Kamala", "phone": "077-555-0102", "town": "Galle"}], pk="id")',
+  't.upsert_all([{"id": 1, "town": "Colombo"}, {"id": 2, "phone": "077-555-0999"}], pk="id")',
+  '[["Nimal", "071-555-0101", "Colombo"], ["Kamala", "077-555-0999", "Galle"]]',
+  '[list(r) for r in db.conn.execute("select name, phone, town from customers order by id")]'),
  ("LOSS-0001", "4.4", "Database column",
   'table.transform(\n  rename={"note": "comment"}\n)',
   'import sqlite_utils\ndb = sqlite_utils.Database(memory=True)\ndb.conn.execute("create table t (id integer primary key, price int, qty int, total int as (price * qty) stored, note text)")\ndb.conn.execute("insert into t (id, price, qty, note) values (1, 5, 3, \'gift\')")' + ROWS + 'before = [l.replace("note", "comment") for l in rows()]',
@@ -52,6 +53,18 @@ DEMOS = [
   "out = d.export('jira').splitlines()", "['|Mugs|12|', '|Lamps|0|']", "out[1:]"),
 ]
 
+# What the user does, in plain words. The first demo is shown as a table.
+SAY = {
+ "LOSS-0002": "A shop changes the town for Nimal and the phone number for Kamala. Nothing else.",
+ "LOSS-0001": "You rename the column note to comment. Nothing else.",
+ "LOSS-0011": "You add one log setting to a config file.",
+ "LOSS-0018": "You read an .env file that was saved on Windows.",
+ "LOSS-0021": "You save a calendar event with two categories and open it again.",
+ "LOSS-0026": "You export a stock list. There are 0 lamps left.",
+}
+COLUMNS = {"LOSS-0002": ["Customer", "Phone", "Town"]}
+
+
 def main():
     bugs = {b["id"]: b for b in json.loads((HERE / "src/lossdb/bugs.json").read_text())}
     saved = []
@@ -62,7 +75,7 @@ def main():
         out = subprocess.run([sys.executable, "-W", "ignore", "-c", code, str(target)], capture_output=True, text=True, check=True).stdout
         before, after = json.loads(out.splitlines()[-1])
         assert before != after, bug_id
-        saved.append({"id": bug_id, "tab": tab, "version": version, "code": shown, "expected": before, "actual": after})
+        saved.append({"id": bug_id, "tab": tab, "version": version, "say": SAY[bug_id], "columns": COLUMNS.get(bug_id), "code": shown, "expected": before, "actual": after})
     (HERE / "demos.json").write_text(json.dumps(saved, indent=1, ensure_ascii=False) + "\n")
 
 if __name__ == "__main__":

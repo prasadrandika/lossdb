@@ -1,26 +1,46 @@
 [
  {
   "id": "LOSS-0002",
-  "tab": "Database rows",
+  "tab": "Customer list",
   "version": "4.2.1",
-  "code": "table.upsert_all([\n  {\"id\": 1, \"email\": \"new@x.com\"},\n  {\"id\": 2, \"phone\": \"555-0199\"},\n], pk=\"id\")",
+  "say": "A shop changes the town for Nimal and the phone number for Kamala. Nothing else.",
+  "columns": [
+   "Customer",
+   "Phone",
+   "Town"
+  ],
+  "code": "customers.upsert_all([\n  {\"id\": 1, \"town\": \"Colombo\"},\n  {\"id\": 2, \"phone\": \"077-555-0999\"},\n], pk=\"id\")",
   "expected": [
-   "row 1   email = 'new@x.com'",
-   "row 1   phone = '555-0101'",
-   "row 2   email = 'bo@x.com'",
-   "row 2   phone = '555-0199'"
+   [
+    "Nimal",
+    "071-555-0101",
+    "Colombo"
+   ],
+   [
+    "Kamala",
+    "077-555-0999",
+    "Galle"
+   ]
   ],
   "actual": [
-   "row 1   email = 'new@x.com'",
-   "row 1   phone = NULL",
-   "row 2   email = NULL",
-   "row 2   phone = '555-0199'"
+   [
+    "Nimal",
+    null,
+    "Colombo"
+   ],
+   [
+    "Kamala",
+    "077-555-0999",
+    null
+   ]
   ]
  },
  {
   "id": "LOSS-0001",
   "tab": "Database column",
   "version": "4.4",
+  "say": "You rename the column note to comment. Nothing else.",
+  "columns": null,
   "code": "table.transform(\n  rename={\"note\": \"comment\"}\n)",
   "expected": [
    "row 1   price = 5",
@@ -38,6 +58,8 @@
   "id": "LOSS-0011",
   "tab": "Config file",
   "version": "0.15.3",
+  "say": "You add one log setting to a config file.",
+  "columns": null,
   "code": "doc[\"log\"][\"file\"] = {\"size\": 10}",
   "expected": [
    "log.level = 'info'",
@@ -56,6 +78,8 @@
   "id": "LOSS-0018",
   "tab": "Secret key",
   "version": "1.2.2",
+  "say": "You read an .env file that was saved on Windows.",
+  "columns": null,
   "code": "dotenv_values(\".env\")\n# saved on Windows with a byte order mark",
   "expected": [
    "API_KEY = 'k-example'",
@@ -69,6 +93,8 @@
   "id": "LOSS-0021",
   "tab": "Calendar",
   "version": "6.3.1",
+  "say": "You save a calendar event with two categories and open it again.",
+  "columns": null,
   "code": "event.add(\"categories\",\n  [\"Lunch, Ana\", \"Work\"])\nEvent.from_ical(event.to_ical())",
   "expected": [
    "category: Lunch, Ana",
@@ -84,6 +110,8 @@
   "id": "LOSS-0026",
   "tab": "Export",
   "version": "3.10.0",
+  "say": "You export a stock list. There are 0 lamps left.",
+  "columns": null,
   "code": "dataset.export(\"jira\")",
   "expected": [
    "|Mugs|12|",
