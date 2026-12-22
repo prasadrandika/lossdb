@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lossdb"
+version = "0.1.0"
+description = "Find known bugs in your Python packages that silently lose or change data"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Randika Prasad" }]
+
+[project.scripts]
+lossdb = "lossdb.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lossdb"]

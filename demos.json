@@ -1,0 +1,97 @@
+[
+ {
+  "id": "LOSS-0002",
+  "tab": "Database rows",
+  "version": "4.2.1",
+  "code": "table.upsert_all([\n  {\"id\": 1, \"email\": \"new@x.com\"},\n  {\"id\": 2, \"phone\": \"555-0199\"},\n], pk=\"id\")",
+  "expected": [
+   "row 1   email = 'new@x.com'",
+   "row 1   phone = '555-0101'",
+   "row 2   email = 'bo@x.com'",
+   "row 2   phone = '555-0199'"
+  ],
+  "actual": [
+   "row 1   email = 'new@x.com'",
+   "row 1   phone = NULL",
+   "row 2   email = NULL",
+   "row 2   phone = '555-0199'"
+  ]
+ },
+ {
+  "id": "LOSS-0001",
+  "tab": "Database column",
+  "version": "4.4",
+  "code": "table.transform(\n  rename={\"note\": \"comment\"}\n)",
+  "expected": [
+   "row 1   price = 5",
+   "row 1   qty = 3",
+   "row 1   total = 15",
+   "row 1   comment = 'gift'"
+  ],
+  "actual": [
+   "row 1   price = 5",
+   "row 1   qty = 3",
+   "row 1   comment = 'gift'"
+  ]
+ },
+ {
+  "id": "LOSS-0011",
+  "tab": "Config file",
+  "version": "0.15.3",
+  "code": "doc[\"log\"][\"file\"] = {\"size\": 10}",
+  "expected": [
+   "log.level = 'info'",
+   "log.file.size = 10",
+   "port = 8080",
+   "debug = False"
+  ],
+  "actual": [
+   "log.level = 'info'",
+   "log.file.size = 10",
+   "log.file.port = 8080",
+   "log.file.debug = False"
+  ]
+ },
+ {
+  "id": "LOSS-0018",
+  "tab": "Secret key",
+  "version": "1.2.2",
+  "code": "dotenv_values(\".env\")\n# saved on Windows with a byte order mark",
+  "expected": [
+   "API_KEY = 'k-example'",
+   "DEBUG = '0'"
+  ],
+  "actual": [
+   "DEBUG = '0'"
+  ]
+ },
+ {
+  "id": "LOSS-0021",
+  "tab": "Calendar",
+  "version": "6.3.1",
+  "code": "event.add(\"categories\",\n  [\"Lunch, Ana\", \"Work\"])\nEvent.from_ical(event.to_ical())",
+  "expected": [
+   "category: Lunch, Ana",
+   "category: Work"
+  ],
+  "actual": [
+   "category: Lunch",
+   "category:  Ana",
+   "category: Work"
+  ]
+ },
+ {
+  "id": "LOSS-0026",
+  "tab": "Export",
+  "version": "3.10.0",
+  "code": "dataset.export(\"jira\")",
+  "expected": [
+   "|Mugs|12|",
+   "|Lamps|0|"
+  ],
+  "actual": [
+   "|Mugs|12|",
+   "|Lamps| |"
+  ]
+ }
+]
