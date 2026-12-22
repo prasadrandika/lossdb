@@ -13,7 +13,7 @@ def write(path, text):
 
 def test_every_bug_is_complete():
     ids = [b["id"] for b in bugs()]
-    assert len(ids) == len(set(ids)) >= 28
+    assert len(ids) == len(set(ids)) >= 39
     for bug in bugs():
         assert bug["affected"] and bug["when"] and bug["advice"] and bug["source"].startswith("https://")
         assert bug["effect"] in {"lost", "changed", "moved", "undone"}
