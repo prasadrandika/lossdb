@@ -20,34 +20,36 @@ button.alt{background:none;color:var(--ink);font-weight:500}:focus-visible{outli
 .tool{background:var(--panel);border:1px solid var(--line);padding:20px}.tool label{font-weight:700;display:block;margin-bottom:8px}textarea{width:100%;height:172px;padding:12px;font:14px/1.5 ui-monospace,Menlo,monospace;resize:vertical;display:block;background:var(--bg)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}#out>p{margin:0 0 6px}#out ul{list-style:none;margin:0;padding:0}#out li{border-top:1px solid var(--line);padding:10px 0}#out b{color:var(--brick)}.small{font-size:14px;color:var(--soft)}
 .demo{background:#11100f;color:#f0ece6;padding:20px;border:1px solid var(--line)}.demo .small{color:#b3aba1;margin:12px 0 0}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{min-height:44px;padding:0 14px;background:none;color:#f0ece6;border-color:#6b645c;font-weight:500;font-size:15px}.tabs button[aria-pressed=true]{background:#f0ece6;color:#11100f}
-.demo pre{margin:18px 0 0;font:15px/1.55 ui-monospace,Menlo,monospace;min-height:7.8em;white-space:pre-wrap;overflow-wrap:anywhere}#run{background:#e4533b;color:#11100f;border-color:#e4533b}#said{align-self:center;font-weight:700;color:#ff8a70}
-#lines{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid #6b645c;min-height:232px}#lines li{padding:7px 0;border-bottom:1px solid #3a352f;font:15px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;transition:opacity .5s,color .3s}#lines .gone{color:#ff8a70;text-decoration:line-through;opacity:.75}#lines .new{color:#ff8a70;font-weight:700}
-.chk{background:var(--panel);border-block:1px solid var(--line)}.chk .tool{border:0;padding:0}.chk+main{border-top:0}</style>
+#say{font-size:19px;line-height:1.4;margin:18px 0 0;min-height:2.8em}.demo pre{margin:8px 0 0;font:14px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.demo summary{cursor:pointer;min-height:44px;padding-top:12px}#run{background:#e4533b;color:#11100f;border-color:#e4533b}#said{align-self:center;font-weight:700;color:#ff8a70}
+#data{margin-top:14px;min-height:226px}#data ol{list-style:none;margin:0;padding:0;border-top:1px solid #6b645c}#data li{padding:7px 0;border-bottom:1px solid #3a352f;font:15px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}#data .gone{color:#ff8a70;text-decoration:line-through}#data .new{color:#ff8a70;font-weight:700}
+#data table{table-layout:fixed}#data th{border-color:#6b645c;color:#b3aba1}#data tr{display:table-row;border:0}#data td{display:table-cell;width:auto;padding:14px 8px 14px 0;border-bottom:1px solid #3a352f;font-size:17px;font-weight:400;height:84px;overflow-wrap:anywhere}#data td::before{content:none}#data thead{display:table-header-group}#data td span{display:block}
+.steps{margin:0;padding:0 0 0 22px}.steps li{margin-bottom:10px;padding-left:4px}.cmd{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.cmd code{background:var(--bg);padding:10px 14px;flex:1 1 180px;align-self:stretch;display:flex;align-items:center}
+#todo{margin:0 0 14px;padding:0;list-style:none}#todo li{border:0;padding:4px 0;font-size:18px;font-weight:700}.chk{background:var(--panel);border-block:1px solid var(--line)}.chk .tool{border:0;padding:0}.chk+main{border-top:0}</style>
 <header class="band"><div class="in top"><div>
 <h1>Bugs that lose your data without an error</h1>
-<p>Security scanners look for CVEs. They do not tell you that a library deletes a database column or moves settings to the wrong place in a file.</p>
-<p><strong>lossdb</strong> lists those bugs for Python. Each one was run against every stable release of the package, so the affected versions are tested, not guessed.</p>
+<p>Some Python packages have bugs that delete or change your data and never show an error. You find out later, when a phone number or a setting is missing.</p>
+<p><strong>lossdb</strong> tells you if your project uses a version with one of these bugs, and which version to update to.</p>
 <p class="small" id="count"></p></div>
 <section class="demo" aria-label="See it happen"><div class="tabs" role="group" aria-label="Choose a bug" id="tabs"></div>
-<pre id="code"></pre><div class="row"><button type="button" id="run">Run it</button><span id="said" role="status"></span></div>
-<ol id="lines"></ol><p class="small" id="ver"></p></section>
+<p id="say"></p><div class="row"><button type="button" id="run">Run it</button><span id="said" role="status"></span></div>
+<div id="data"></div><details><summary>Show the code</summary><pre id="code"></pre></details><p class="small" id="ver"></p></section>
 </div></header>
-<section class="band chk"><div class="in top"><div><h2>Does your project have one?</h2><p>Paste a requirements.txt, uv.lock or poetry.lock. It is checked in this page and is not sent anywhere.</p></div>
-<form class="tool" id="form"><label for="deps">Check your project</label>
+<section class="band chk"><div class="in top"><div><h2>Does your project have one?</h2><ol class="steps"><li>Run this in your project to list your packages.<div class="cmd"><code id="cmd">pip freeze</code><button type="button" class="alt" id="copy">Copy</button></div></li><li>Paste the list in the box and press Check. A requirements.txt, uv.lock or poetry.lock works too.</li><li>Update the packages that it names.</li></ol><p class="small">Your list is checked in this page and is not sent anywhere.</p></div>
+<form class="tool" id="form"><label for="deps">Your packages</label>
 <textarea id="deps" spellcheck="false" aria-describedby="note">sqlite-utils==4.2.1
 tomlkit==0.15.1
 icalendar==6.3.1
 requests==2.32.3</textarea>
 <div class="row"><button>Check</button><button type="button" class="alt" id="clear">Clear</button></div>
 <div id="out" aria-live="polite"></div>
-<p class="small" id="note">The packages above are an example.</p></form></div></section>
+<p class="small" id="note">This list is an example. Replace it with yours.</p></form></div></section>
 <style>.list{background:var(--panel);border-block:1px solid var(--line)}.head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:end;margin-bottom:18px}.head h2{margin:0}
 #q{min-height:44px;padding:0 12px;width:min(100%,320px);font-size:16px}table{width:100%;border-collapse:collapse}th{text-align:start;font-size:14px;border-bottom:3px solid var(--line);padding:8px 14px 8px 0}td{border-bottom:1px solid var(--line);padding:14px 14px 14px 0;vertical-align:top}td:nth-child(1){font-weight:700}td:nth-child(2){width:46%}td p{margin:4px 0 0;font-size:14px;color:var(--soft)}.no{color:var(--brick);font-weight:700}td:nth-child(3),td:nth-child(4){font-variant-numeric:tabular-nums}
 @media(max-width:700px){thead{display:none}tr{display:grid;padding:14px 0;border-bottom:1px solid var(--line)}td,td:nth-child(2){display:block;width:auto;border:0;padding:2px 0}td:nth-child(3)::before{content:"Affected: "}td:nth-child(4)::before{content:"Fixed in: "}}</style>
 <main class="band list"><div class="in"><div class="head"><h2>Known bugs</h2><input id="q" type="search" placeholder="Search package or problem" aria-label="Search package or problem"></div>
 <table><thead><tr><th>Package</th><th>What happens</th><th>Affected</th><th>Fixed in</th></tr></thead><tbody id="rows"></tbody></table><p id="none" hidden>No bug in the list matches that search.</p></div></main>
 <style>.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,64px)}</style>
-<section class="band"><div class="in two"><div><h2>How a bug gets on the list</h2><p>Each bug has a short script that shows the data loss. The script runs against every stable release on PyPI. Releases where it cannot run are left out.</p></div>
+<section class="band"><div class="in two"><div><h2>How a bug gets on the list</h2><p>Each bug has a short script that shows the data loss. The script runs against every stable release on PyPI, so the affected versions are tested, not guessed. Releases where it cannot run are left out.</p></div>
 <div><h2>What a result means</h2><p>Your version has the bug. You are affected only if your code does what the entry describes.</p><p>The list is new and small. No match does not mean that your packages have no data bugs.</p></div></div>
 <div class="in"><p class="small">Made by <a href="https://github.com/prasadrandika">Randika Prasad</a> with help from Claude. LOSS-0001 was reported and fixed by him; the fix is waiting for review.</p></div></section>
 <script>{
@@ -62,22 +64,28 @@ function parse(t){const found=[];let m;
 const lock=/\[\[packages?\]\]([\s\S]*?)(?=\n\[\[packages?\]\]|$)/g;if(t.includes('[[package')){while(m=lock.exec(t)){const n=/^\s*name\s*=\s*"([^"]+)"/m.exec(m[1]),v=/^\s*version\s*=\s*"([^"]+)"/m.exec(m[1]);if(n&&v)found.push([n[1],v[1]])}return found}
 for(const l of t.split(/\r?\n/)){m=/^\s*([A-Za-z0-9][\w.-]*)\s*(?:\[[^\]]*\])?\s*={2,3}\s*([^\s;#,*\\]+)\s*(?:(?:[;#\\]|--).*)?$/.exec(l);if(m)found.push([m[1],m[2]])}return found}
 function check(){const pk=parse($('deps').value),hits=[];for(const [n,v] of pk)for(const b of B)if(nn(b.package)===nn(n)&&b.affected.some(a=>nv(a)===nv(v)))hits.push([b,v]);
-const o=$('out');if(!pk.length){o.replaceChildren(el('p','No exact versions found. Lines need a version such as toml==0.10.2.'));return}
+const o=$('out');if(!pk.length){o.replaceChildren(el('p','No versions found. Each line needs one, such as toml==0.10.2.'));return}
 const s=el('p');s.append(el('strong',hits.length?`${hits.length} known data bug${hits.length>1?'s':''} in ${pk.length} package${pk.length>1?'s':''}`:`No known data bugs in ${pk.length} package${pk.length>1?'s':''}`));
-const u=el('ul');for(const [b,v] of hits){const l=el('li');l.append(el('b',`${b.package} ${v}`),' '+b.title+'. ',el('span',b.fixed_in?`Fixed in ${b.fixed_in}. `:`${b.advice} Not fixed yet. `,'small'),link(b));u.append(l)}o.replaceChildren(s,u)}
+const num=v=>v.split('.').map(Number),newer=(a,b)=>{const x=num(a),y=num(b);for(let i=0;i<4;i++)if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);return false};
+const todo=el('ul');todo.id='todo';for(const n of new Set(hits.map(h=>h[0].package))){const all=hits.filter(h=>h[0].package===n),fix=all.filter(h=>h[0].fixed_in).map(h=>h[0].fixed_in);
+const to=fix.reduce((a,b)=>newer(b,a)?b:a,fix[0]);todo.append(el('li',to?`Update ${n} to ${to} or newer. That fixes ${fix.length===all.length?(all.length>2?'all '+all.length:all.length>1?'both':'it'):fix.length+' of '+all.length}.`:`${n}: no fixed version yet. See below how to avoid it.`))}
+const u=el('ul');for(const [b,v] of hits){const l=el('li');l.append(el('b',`${b.package} ${v}`),' '+b.title+'. ',el('span',b.fixed_in?`Fixed in ${b.fixed_in}. `:`${b.advice} Not fixed yet. `,'small'),link(b));u.append(l)}o.replaceChildren(...(hits.length?[todo]:[]),s,u)}
 $('form').addEventListener('submit',e=>{e.preventDefault();check()});$('clear').addEventListener('click',()=>{$('deps').value='';$('out').replaceChildren();$('deps').focus()});$('q').addEventListener('input',draw);
 addEventListener('claude:export',e=>e.detail.setRows('#rows',B.map(b=>({Package:b.package,Problem:b.title,When:b.when,Affected:b.ranges,'Fixed in':b.fixed_in||'Not fixed',Source:b.source}))));
 const D=/*DEMOS*/[];let cur=0,timer;
-function show(ran){const d=D[cur],o=$('lines'),fresh=d.actual.filter(l=>!d.expected.includes(l));let out=[],k=0;
-const miss=d.expected.filter(l=>!d.actual.includes(l)).length;
-d.expected.forEach(l=>{const bad=!d.actual.includes(l);out.push(el('li',l,ran&&bad?'gone':''));if(ran&&bad){if(k<fresh.length)out.push(el('li',fresh[k++],'new'))}});
-if(ran)while(k<fresh.length)out.push(el('li',fresh[k++],'new'));
-o.replaceChildren(...out);$('run').textContent=ran?'Show the data again':'Run it';$('run').dataset.ran=ran?1:'';
-$('said').textContent=ran?`${miss} line${miss>1?'s':''} ${fresh.length?'wrong':'gone'}. No error.`:'Your data now:'}
-function pick(i){clearTimeout(timer);cur=i;const d=D[i],b=B.find(x=>x.id===d.id);[...$('tabs').children].forEach((t,j)=>t.setAttribute('aria-pressed',j===i));$('code').textContent=d.code;
+function lines(d,ran){const fresh=d.actual.filter(l=>!d.expected.includes(l)),o=el('ol');let k=0;
+for(const l of d.expected){const bad=ran&&!d.actual.includes(l);o.append(el('li',l,bad?'gone':''));if(bad&&k<fresh.length)o.append(el('li',fresh[k++],'new'))}
+while(ran&&k<fresh.length)o.append(el('li',fresh[k++],'new'));return o}
+function table(d,ran){const t=el('table'),h=el('tr'),b=el('tbody'),n=el('thead');h.append(...d.columns.map(c=>el('th',c)));n.append(h);
+d.expected.forEach((r,i)=>{const w=el('tr');r.forEach((v,j)=>{const got=d.actual[i][j],bad=ran&&got!==v,c=el('td');c.append(el('span',v,bad?'gone':''));if(bad)c.append(el('span',got===null?'Deleted':got,'new'));w.append(c)});b.append(w)});t.append(n,b);return t}
+function show(ran){const d=D[cur],bad=d.columns?d.expected.flat().filter((v,i)=>d.actual.flat()[i]!==v).length:d.expected.filter(l=>!d.actual.includes(l)).length;
+$('data').replaceChildren(d.columns?table(d,ran):lines(d,ran));$('run').textContent=ran?'Start again':'Run it';$('run').dataset.ran=ran?1:'';
+$('said').textContent=ran?`${bad} value${bad>1?'s':''} wrong. No error shown.`:'What it should look like:'}
+function pick(i){clearTimeout(timer);cur=i;const d=D[i],b=B.find(x=>x.id===d.id);[...$('tabs').children].forEach((t,j)=>t.setAttribute('aria-pressed',j===i));$('code').textContent=d.code;$('say').textContent=d.say;
 $('ver').textContent=`Real output from ${b.package} ${d.version}. ${b.fixed_in?'Fixed in '+b.fixed_in:'Not fixed yet'}. `;$('ver').append(link(b));show(false)}
 $('tabs').replaceChildren(...D.map((d,i)=>{const t=el('button',d.tab);t.type='button';t.addEventListener('click',()=>pick(i));return t}));
 $('run').addEventListener('click',()=>{clearTimeout(timer);show(!$('run').dataset.ran)});
-pick(0);timer=setTimeout(()=>show(true),1800);
+pick(0);timer=setTimeout(()=>show(true),2600);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('pip freeze');$('copy').textContent='Copied'}catch{$('copy').textContent='Select and copy it'}});
 draw();check();
 }</script></body></html>
